@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bé Đoán Con Vật - Trò Chơi Trí Tuệ Cho Trẻ Em</title>
+  <meta name="description" content="Trò chơi đoán con vật từ bộ phận dành cho trẻ em. Lật mở các ô số rực rỡ để khám phá chú cá vàng đáng yêu dưới hồ cá!">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Nhúng font chữ dễ thương từ Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Hiệu ứng pháo hoa chúc mừng toàn màn hình -->
+  <canvas id="canvas-fireworks"></canvas>
+
+  <!-- Các bong bóng nước trang trí bay lên tự nhiên -->
+  <div class="bubble-container" id="bubble-container"></div>
+
+  <!-- Nút điều khiển âm thanh ở góc trên -->
+  <div class="audio-controls" id="audio-controls-panel">
+    <button id="btn-toggle-music" class="control-btn" title="Bật/Tắt nhạc nền">
+      <span class="icon">🎵</span> <span class="text">Bật Nhạc</span>
+    </button>
+  </div>
+
+  <!-- Container chính của Trò chơi -->
+  <main class="game-container">
+    
+    <!-- Tiêu đề sinh động -->
+    <header class="game-header">
+      <h1 id="game-title" class="pulse-title">BÉ ĐOÁN XEM ĐÂY LÀ CON GÌ?</h1>
+      <p class="game-subtitle">Nhấp vào các ô số sặc sỡ để tìm bí mật nhé!</p>
+    </header>
+
+    <!-- Khu vực chơi game -->
+    <section class="play-zone">
+      <!-- Bảng game chứa hình ảnh cá vàng bên dưới và 9 ô che bên trên -->
+      <div class="grid-board" id="grid-board">
+        <div class="fish-image-underlay" id="fish-image"></div>
+        
+        <!-- 9 ô che phủ sặc sỡ -->
+        <div class="cells-grid">
+          <div class="grid-cell" id="cell-1" data-index="1"><span class="cell-number">1</span></div>
+          <div class="grid-cell" id="cell-2" data-index="2"><span class="cell-number">2</span></div>
+          <div class="grid-cell" id="cell-3" data-index="3"><span class="cell-number">3</span></div>
+          <div class="grid-cell" id="cell-4" data-index="4"><span class="cell-number">4</span></div>
+          <div class="grid-cell" id="cell-5" data-index="5"><span class="cell-number">5</span></div>
+          <div class="grid-cell" id="cell-6" data-index="6"><span class="cell-number">6</span></div>
+          <div class="grid-cell" id="cell-7" data-index="7"><span class="cell-number">7</span></div>
+          <div class="grid-cell" id="cell-8" data-index="8"><span class="cell-number">8</span></div>
+          <div class="grid-cell" id="cell-9" data-index="9"><span class="cell-number">9</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nút hướng dẫn phụ trợ hoặc thông tin -->
+    <footer class="game-footer">
+      <div class="progress-bar-container">
+        <span>Tiến độ khám phá: </span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 11%;">1/9</div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Màn hình chúc mừng khi lật hết các ô -->
+  <div class="overlay-victory" id="victory-modal">
+    <div class="victory-card">
+      <div class="victory-emoji">✨ 🎉 🐠 🎉 ✨</div>
+      <h2 class="victory-title animate-bounce">CON CÁ VÀNG!</h2>
+      <p class="victory-message">Bé giỏi quá! Bé đã tìm ra chú Cá Vàng xinh đẹp rồi!</p>
+      <button id="btn-replay" class="replay-btn">
+        <span class="btn-icon">🔄</span> Chơi Lại Nhé!
+      </button>
+    </div>
+  </div>
+
+  <!-- Các thẻ âm thanh -->
+  <!-- Bài hát nền lúc chơi -->
+  <audio id="audio-bg" loop>
+    <source src="assets/audio/C%C3%A1%20V%C3%A0ng%20Tung%20T%C4%83ng%202.mp3" type="audio/mpeg">
+    Trình duyệt của bạn không hỗ trợ âm thanh.
+  </audio>
+
+  <!-- Bài hát lúc chiến thắng -->
+  <audio id="audio-victory">
+    <source src="assets/audio/C%C3%A1%20V%C3%A0ng%20Tung%20T%C4%83ng.mp3" type="audio/mpeg">
+    Trình duyệt của bạn không hỗ trợ âm thanh.
+  </audio>
+
+  <!-- Nhúng kịch bản điều khiển game -->
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
